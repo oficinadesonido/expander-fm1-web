@@ -1,0 +1,302 @@
+[
+ {
+  "id": "felucca",
+  "nombre": "Felucca",
+  "autor": "Hügelton Instruments",
+  "repo": "hugelton/Felucca",
+  "version": "1.7.0",
+  "licencia": "GPL-3.0",
+  "url_fwsc": "https://github.com/hugelton/Felucca/releases/download/v1.7.0/felucca-1.7.0.fwsc",
+  "descripcion_es": "Sinte multimotor: 13 motores (analógico, FM6, PD, samples, granular, Plaits/Rings), 4 pistas, seq de 64 pasos."
+ },
+ {
+  "id": "sloop",
+  "nombre": "SLOOP",
+  "autor": "isod89",
+  "repo": "isod89/sloop-fm1",
+  "version": "2.8.4",
+  "licencia": "GPL-3.0",
+  "url_fwsc": "https://github.com/isod89/sloop-fm1/releases/download/v2.8.4/sloop-2.8.4.fwsc",
+  "descripcion_es": "Groovebox sobre Felucca: proyectos, patrones, canciones, 12 motores, FM6 que importa DX7."
+ },
+ {
+  "id": "x0x",
+  "nombre": "X0X",
+  "autor": "Charles Vestal",
+  "repo": "charlesvestal/fm1-x0x",
+  "version": "1.2.0",
+  "licencia": "GPL-3.0",
+  "url_fwsc": "https://github.com/charlesvestal/fm1-x0x/releases/download/v1.2.0/x0x-1.2.0.fwsc",
+  "descripcion_es": "Groovebox estilo ReBirth: 909, 808, 2x 303 y breakbeats a la vez."
+ },
+ {
+  "id": "x0x-rmx",
+  "nombre": "X0X-RMX",
+  "autor": "Mr-Roboto",
+  "repo": "Mr-Roboto/fm1-x0x-rmx",
+  "version": "1.1.0",
+  "licencia": "GPL-3.0",
+  "url_fwsc": "https://github.com/Mr-Roboto/fm1-x0x-rmx/releases/download/v1.1.0/x0x-1.1.0.fwsc",
+  "descripcion_es": "Fork de X0X con motor de remix, generador TB-3PO y Grids."
+ },
+ {
+  "id": "ctl-1",
+  "nombre": "CTL-1",
+  "autor": "Charles Vestal",
+  "repo": "charlesvestal/fm1-ctl",
+  "version": "1.0",
+  "licencia": "MPL-2.0",
+  "url_fwsc": "https://github.com/charlesvestal/fm1-ctl/releases/download/v1.0/ctl-1.0.fwsc",
+  "descripcion_es": "Convierte el FM-1 en controlador MIDI: escalas/acordes, 4 bancos de CC, arpegiador y euclidiano de 4 pistas."
+ },
+ {
+  "id": "amb-1",
+  "nombre": "AMB-1",
+  "autor": "Charles Vestal",
+  "repo": "charlesvestal/fm1-amb",
+  "version": "1.3",
+  "licencia": "MPL-2.0",
+  "url_fwsc": "https://github.com/charlesvestal/fm1-amb/releases/download/v1.3/amb-1.3.fwsc",
+  "descripcion_es": "Máquina de ambient generativo estilo Music for Airports; se toca sola al encender."
+ },
+ {
+  "id": "dub-1",
+  "nombre": "DUB-1",
+  "autor": "sbegueria",
+  "repo": "sbegueria/fm1-dub",
+  "version": "1.4.3",
+  "licencia": "GPL-3.0",
+  "url_fwsc": "https://github.com/sbegueria/fm1-dub/releases/download/v1.4.3/dub-1.4.3.fwsc",
+  "descripcion_es": "Máquina generativa de dub techno (fork de AMB-1)."
+ },
+ {
+  "id": "niagara-drift",
+  "nombre": "Niagara Drift",
+  "autor": "evanyerburgh",
+  "repo": "evanyerburgh/niagara-drift",
+  "version": "0.2",
+  "licencia": "GPL-3.0",
+  "url_fwsc": "https://github.com/evanyerburgh/niagara-drift/releases/download/v0.2/niagara-drift-0.2.fwsc",
+  "descripcion_es": "Sinte de drones (inspirado en Lyra-8/Subharmonicon/DS-2)."
+ },
+ {
+  "id": "clipper",
+  "nombre": "Clipper",
+  "autor": "isod89",
+  "repo": "isod89/clipper-fm1",
+  "version": "1.3",
+  "licencia": "GPL-3.0",
+  "url_fwsc": "https://github.com/isod89/clipper-fm1/releases/download/v1.3/clipper-1.3.fwsc",
+  "descripcion_es": "Sinte (sin pistas) derivado de SLOOP: 23 motores y 407 sonidos, FM6 que toca bancos DX7, wavetable."
+ },
+ {
+  "id": "skiff",
+  "nombre": "Skiff",
+  "autor": "illuminus5",
+  "repo": "illuminus5/skiff",
+  "version": "2.1.1",
+  "licencia": "GPL-3.0",
+  "url_fwsc": "https://github.com/illuminus5/skiff/releases/download/v2.1.1/skiff-2.1.1.fwsc",
+  "descripcion_es": "Groovebox de 6 pistas sobre Felucca: 14 motores, seq de 64 pasos con condiciones y p-locks."
+ },
+ {
+  "id": "melodee",
+  "nombre": "Melodee",
+  "autor": "keremimo",
+  "repo": "keremimo/melodee",
+  "version": "1.6.0-rc.8",
+  "licencia": "GPL-3.0",
+  "url_fwsc": "https://github.com/keremimo/melodee/releases/download/v1.6.0-rc.8/melodee-1.6.0-rc.8.fwsc",
+  "descripcion_es": "Fork de Felucca con interfaz Stage, diseñador de sonido y motores CZ-1, PROPHET, FM6, SID."
+ },
+ {
+  "id": "hortator",
+  "nombre": "Hortator",
+  "autor": "DEADACTIVE",
+  "repo": "DeadActive/hortator",
+  "version": "drum-v0.26.0",
+  "licencia": "GPL-3.0",
+  "url_fwsc": "https://github.com/DeadActive/hortator/releases/download/drum-v0.26.0/hortator-0.26.0.fwsc",
+  "descripcion_es": "Caja de ritmos sobre Felucca: 8 pistas 808/909/Plaits, Grids, compresor."
+ },
+ {
+  "id": "zp12",
+  "nombre": "zp12",
+  "autor": "zvenson",
+  "repo": "zvenson/zp12",
+  "version": "2.5",
+  "licencia": "GPL-3.0",
+  "url_fwsc": "https://raw.githubusercontent.com/zvenson/zp12/main/docs/install/firmware/zp12-2.5.fwsc",
+  "descripcion_es": "Caja de ritmos sampler de 12 bits estilo SP-12 (fork de SLOOP)."
+ },
+ {
+  "id": "loom-8",
+  "nombre": "LOOM-8",
+  "autor": "charlesvestal",
+  "repo": "charlesvestal/fm1-loom",
+  "version": "0.12.1",
+  "licencia": "GPL-3.0",
+  "url_fwsc": "https://github.com/charlesvestal/fm1-loom/releases/download/v0.12.1/loom-0.12.1.fwsc",
+  "descripcion_es": "Groovebox de 8 pistas con 8 motores, slicer de breaks, p-locks y \"weave\" entre patrones."
+ },
+ {
+  "id": "polly",
+  "nombre": "Polly",
+  "autor": "Charles Vestal",
+  "repo": "charlesvestal/fm1-polly",
+  "version": "0.6",
+  "licencia": "GPL-3.0",
+  "url_fwsc": "https://github.com/charlesvestal/fm1-polly/releases/download/v0.6/polly-0.6.fwsc",
+  "descripcion_es": "Arreglador de bolsillo estilo Yamaha QY70 con sonidos GM (Sonivox EAS)."
+ },
+ {
+  "id": "fomni",
+  "nombre": "FoMni",
+  "autor": "Charles Vestal",
+  "repo": "charlesvestal/fm1-fomni",
+  "version": "0.4",
+  "licencia": "GPL-3.0",
+  "url_fwsc": "https://github.com/charlesvestal/fm1-fomni/releases/download/v0.4/omni-0.4.fwsc",
+  "descripcion_es": "Arpa de acordes estilo Suzuki Omnichord."
+ },
+ {
+  "id": "cs-1",
+  "nombre": "CS-1",
+  "autor": "twochannels",
+  "repo": "twochannels/CS-1",
+  "version": "0.3.2",
+  "licencia": "GPL-3.0",
+  "url_fwsc": "https://github.com/twochannels/CS-1/releases/download/v0.3.2/cs1-0.3.2.fwsc",
+  "descripcion_es": "Emulación de Yamaha CS-80: 2 canales por voz, presets del CS-80, ribbon en SELECT."
+ },
+ {
+  "id": "fm-106",
+  "nombre": "FM-106",
+  "autor": "PatttF",
+  "repo": "PatttF/fm-106",
+  "version": "beta7",
+  "licencia": "GPL-3.0",
+  "url_fwsc": "https://github.com/PatttF/fm-106/releases/download/beta7/fm106.fwsc",
+  "descripcion_es": "Emulación de Juno-106 de 6 voces (port de ultramaster_kr106), 128 patches de fábrica."
+ },
+ {
+  "id": "fmini-1",
+  "nombre": "FMini-1",
+  "autor": "Guilherme Ruppert",
+  "repo": "ruppert/fmini-1",
+  "version": "1.14.3",
+  "licencia": "GPL-3.0",
+  "url_fwsc": "https://github.com/ruppert/fmini-1/releases/download/v1.14.3/fmini-1-fm1-1.14.3.fwsc",
+  "descripcion_es": "Emulación de Minimoog Model D sobre Felucca, con efectos, arpegiador y secuenciador."
+ },
+ {
+  "id": "mocky",
+  "nombre": "Mocky",
+  "autor": "Charles Vestal",
+  "repo": "charlesvestal/fm1-mocky",
+  "version": "0.9.1",
+  "licencia": "GPL-3.0",
+  "url_fwsc": "https://github.com/charlesvestal/fm1-mocky/releases/download/v0.9.1/mocky-0.9.1.fwsc",
+  "descripcion_es": "Herramienta de desarrollo: muestra imágenes enviadas desde la web en la pantalla."
+ },
+ {
+  "id": "beetle",
+  "nombre": "BEETLE",
+  "autor": "SikkenWorks",
+  "repo": "SikkenWorks/BEETLE",
+  "version": "1.8",
+  "licencia": "GPL-3.0",
+  "url_fwsc": "https://github.com/SikkenWorks/BEETLE/releases/download/V1.8/BEETLE-V1.8.fwsc",
+  "descripcion_es": "Tracker para el FM-1."
+ },
+ {
+  "id": "etch",
+  "nombre": "ETCH",
+  "autor": "SikkenWorks",
+  "repo": "SikkenWorks/ETCH",
+  "version": "1.88",
+  "licencia": "GPL-3.0",
+  "url_fwsc": "https://github.com/SikkenWorks/ETCH/releases/download/V1.88/ETCH-V1.88.fwsc",
+  "descripcion_es": "Sinte que se dibuja, transforma y modula."
+ },
+ {
+  "id": "grana",
+  "nombre": "Grana",
+  "autor": "mongio",
+  "repo": "mongio/grana-fm1",
+  "version": "1.7.1",
+  "licencia": "GPL-3.0",
+  "url_fwsc": "https://github.com/mongio/grana-fm1/releases/download/v1.7.1/grana-1.7.1.fwsc",
+  "descripcion_es": "Reproductor granular de samples estilo MicroGranny 2: 4 capas, efectos lo-fi, 64 presets y editor web."
+ },
+ {
+  "id": "karma",
+  "nombre": "KARMA",
+  "autor": "eatyourgreensstudio-dotcom",
+  "repo": "eatyourgreensstudio-dotcom/karma-fm1",
+  "version": "3.0.3",
+  "licencia": "GPL-3.0",
+  "url_fwsc": "https://github.com/eatyourgreensstudio-dotcom/karma-fm1/releases/download/v3.0.3/karma-3.0.3.fwsc",
+  "descripcion_es": "4 pistas, sinte de batería, secuenciador de 64 pasos y generadores que siguen escribiendo mientras tocás."
+ },
+ {
+  "id": "sloopdx",
+  "nombre": "sloopDX",
+  "autor": "zvenson",
+  "repo": "zvenson/dxsloop",
+  "version": "4.0",
+  "licencia": "GPL-3.0",
+  "url_fwsc": "https://github.com/zvenson/dxsloop/releases/download/v4.0/felucca-4.0.fwsc",
+  "descripcion_es": "Fork de SLOOP con un único motor DX7 (port de Dexed), 256 voces propias."
+ },
+ {
+  "id": "obervave",
+  "nombre": "OberVave",
+  "autor": "zvenson",
+  "repo": "zvenson/obervave",
+  "version": "3.3",
+  "licencia": "GPL-3.0",
+  "url_fwsc": "https://github.com/zvenson/obervave/releases/download/v3.3/obervave-3.3.fwsc",
+  "descripcion_es": "Polisinte analógico de 8 voces estilo Oberheim 1979-84, 64 sonidos de fábrica."
+ },
+ {
+  "id": "sid-1",
+  "nombre": "SID-1",
+  "autor": "putchdev",
+  "repo": "putchdev/sid-1",
+  "version": "1.0.0",
+  "licencia": "GPL-3.0",
+  "url_fwsc": "https://github.com/putchdev/sid-1/releases/download/v1.0.0/sid1-1.0.0.fwsc",
+  "descripcion_es": "Dos chips SID (reSID) como sinte de 6 voces con 128 patches y editor web."
+ },
+ {
+  "id": "chipbox",
+  "nombre": "Chipbox",
+  "autor": "pbarilla",
+  "repo": "pbarilla/chipbox",
+  "version": "1.4.0-helpfulharold",
+  "licencia": "GPL-3.0",
+  "url_fwsc": "https://github.com/pbarilla/chipbox/releases/download/v1.4.0-helpfulharold/chipbox-1.4.0-helpfulharold.fwsc",
+  "descripcion_es": "Chiptune: canciones con chips de NES, Game Boy y Master System más efectos punch-in."
+ },
+ {
+  "id": "j6",
+  "nombre": "J6",
+  "autor": "JackieAlacrity2373",
+  "repo": "JackieAlacrity2373/fm1-j6",
+  "version": "1.4.0",
+  "licencia": "MPL-2.0",
+  "url_fwsc": "https://github.com/JackieAlacrity2373/fm1-j6/releases/download/v1.4.0/j6-1.4.0.fwsc",
+  "descripcion_es": "Polisinte de 6 voces estilo Juno-60 sobre fm1-base, con filtro de 24 dB y arpegiador."
+ },
+ {
+  "id": "nachtfahrt",
+  "nombre": "NACHTFAHRT",
+  "autor": "FartyPants",
+  "repo": "FartyPants/fm1-nachtfahrt",
+  "version": "1.0.0",
+  "licencia": "GPL-3.0",
+  "url_fwsc": "https://github.com/FartyPants/fm1-nachtfahrt/releases/download/v1.0.0/nachtfahrt-1.0.0.fwsc",
+  "descripcion_es": "Instrumento generativo Berlin School (Tangerine Dream, Schulze): secuencias largas que se tocan solas."
+ }
+]

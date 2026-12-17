@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expander FM-1 · Cargador web</title>
+<style>
+  @font-face { font-family:"CF Arche Grotesk"; src:url("fonts/CFArcheGrotesk-Regular.otf") format("opentype"); font-weight:400; font-display:swap; }
+  @font-face { font-family:"CF Arche Grotesk"; src:url("fonts/CFArcheGrotesk-Bold.otf") format("opentype"); font-weight:700; font-display:swap; }
+  @font-face { font-family:"CF Arche Grotesk"; src:url("fonts/CFArcheGrotesk-Black.otf") format("opentype"); font-weight:900; font-display:swap; }
+  @font-face { font-family:"CF Cronica Mono"; src:url("fonts/CFCronica-Mono.otf") format("opentype"); font-weight:400; font-display:swap; }
+  :root { --sans:"CF Arche Grotesk",-apple-system,"Helvetica Neue",Arial,sans-serif; --mono:"CF Cronica Mono",ui-monospace,Menlo,monospace; --fg:#1b1b1b; --bg:#f6f5f1; --mut:#6b6b66; --line:#d8d6cf; --acc:#c4361b; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#ecebe6; --bg:#161615; --mut:#9a9992; --line:#33332f; --acc:#ff6a4d; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 var(--sans); }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 18px 64px; }
+  h1 { font:900 34px/1.1 var(--sans); margin: 8px 0 4px; }
+  h2 { font:400 21px/1.3 var(--sans); font-size: 21px; margin: 36px 0 6px; padding-top: 18px; border-top: 1px solid var(--line); }
+  p, li { color: var(--fg); }
+  .mut { color: var(--mut); font-size: 14px; }
+  a.btn { display:inline-block; text-decoration:none; }
+  .lead { font-size:21px; line-height:1.45; margin:10px 0 22px; }
+  .top { display:flex; justify-content:space-between; align-items:center; }
+  button.lang { background:none; border:1px solid var(--line); color:var(--fg); border-radius:6px; padding:4px 10px; cursor:pointer; }
+  .box { border:1px solid var(--line); border-radius:8px; padding:14px 16px; margin:12px 0; }
+  .btn { background:var(--acc); color:#fff; border:0; border-radius:6px; padding:10px 16px; font-size:15px; cursor:pointer; }
+  .btn.sec { background:none; color:var(--fg); border:1px solid var(--line); }
+  .btn:disabled { opacity:.45; cursor:default; }
+  #log { display:none; background:#111; color:#cfcfc8; font:12px/1.4 var(--mono); padding:10px; border-radius:8px; max-height:220px; overflow:auto; white-space:pre-wrap; margin-top:10px; }
+  .lista { max-height: 340px; overflow:auto; border:1px solid var(--line); border-radius:8px; margin:10px 0; }
+  .fila { display:flex; gap:10px; padding:8px 12px; border-bottom:1px solid var(--line); align-items:flex-start; }
+  .fila:last-child { border-bottom:0; }
+  .fila input { margin-top:5px; }
+  .fila .n { flex:1; } .fila .n small { display:block; color:var(--mut); font-size:12.5px; }
+  .fila .t { color:var(--mut); font-size:13px; white-space:nowrap; }
+  .barra { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin:8px 0; }
+  #prog, #uprog { height:6px; background:var(--line); border-radius:3px; overflow:hidden; margin-top:10px; display:none; }
+  #prog div, #uprog div { height:100%; width:0; background:var(--acc); }
+  #uest, #estado { min-height: 1.5em; font-size:14px; margin-top:8px; }
+  .aviso { background:#fff3cd; color:#5b4600; padding:10px 14px; border-radius:8px; display:none; margin:12px 0; }
+  .dest { border-left:4px solid var(--acc); background:rgba(196,54,27,.08); padding:10px 14px; border-radius:0 8px 8px 0; margin:12px 0; font-weight:600; }
+  code { font-family: var(--mono); font-size: 13.5px; }
+  button { font-family: inherit; }
+  #ver, #total, .fila .t, .fila .n small, #uest, #estado { font-family: var(--mono); }
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <h1 data-i="titulo">Expander</h1>
+    <button class="lang" id="lang">EN</button>
+  </div>
+  <p class="lead" data-i="sub"></p>
+  <p><a class="btn" href="manual.html" data-i="manual">User manual</a></p>
+  <div class="aviso" id="aviso" data-i="aviso">Este navegador no permite conectar por USB. Usa Chrome, Edge u Opera en un computador (no iPhone ni iPad). La parte de la tarjeta SD sí funciona en Safari y Firefox, bajando un ZIP.</div>
+
+  <h2 data-i="h_fw">1. Cargar el firmware del Expander</h2>
+  <p data-i="fw_txt">Conecta el Expander al computador con un cable USB-C en el conector <b>J1</b>. Al pulsar el botón, el navegador pide elegir el puerto (aparece como «USB JTAG/serial debug unit» o «Espressif»). La página reinicia sola la placa en modo de carga, sin botones, y escribe el firmware en unos 10 segundos.</p>
+  <div class="box">
+    <b data-i="upd">Actualizar</b> <span class="mut" id="ver"></span>
+    <p class="mut" data-i="upd_txt">Reemplaza solo el programa del Expander. Se conservan los firmwares, canciones y respaldos que haya en su memoria interna.</p>
+    <button class="btn" id="b-upd" data-i="b_upd">Conectar e instalar</button>
+  </div>
+
+  <div id="uprog"><div></div></div>
+  <div id="uest"></div>
+  <div id="log"></div>
+
+  <h2 data-i="h_sd">2. Preparar la tarjeta microSD</h2>
+  <div class="dest" data-i="sd_dest">Conecta la tarjeta directamente a tu computador, no al Expander.</div>
+  <p data-i="sd_txt">Formatea la tarjeta en FAT32 (con MBR), conéctala al computador y elige abajo los firmwares. La página crea la estructura de carpetas del Expander (<code>fw</code> con los archivos <code>.fwsc</code> elegidos, más <code>songs</code> y <code>dl</code> vacías). Los firmwares son software libre de sus autores; cada uno conserva su licencia (<a href="LICENSES.md">LICENSES.md</a>, que también se copia a la tarjeta).</p>
+  <div class="barra">
+    <button class="btn sec" id="todos" data-i="todos">Marcar todos</button>
+    <button class="btn sec" id="ninguno" data-i="ninguno">Ninguno</button>
+    <span class="mut" id="total"></span>
+  </div>
+  <div class="lista" id="lista"><div class="fila mut" data-i="cargando">Cargando lista…</div></div>
+  <div class="barra">
+    <button class="btn" id="escribir" data-i="escribir">Escribir en la tarjeta…</button>
+    <button class="btn sec" id="zip" data-i="zip">Bajar ZIP</button>
+  </div>
+  <div id="prog"><div></div></div>
+  <div id="estado"></div>
+  <p class="mut" data-i="sd_nota">«Escribir en la tarjeta» pide elegir la carpeta raíz de la tarjeta ya montada (solo Chrome, Edge u Opera). Con el ZIP, descomprímelo y copia su contenido (<code>fw</code>, <code>songs</code>, <code>dl</code>) a la raíz de la tarjeta.</p>
+
+  <p class="mut" style="margin-top:40px">
+    <span data-i="pie">Oficina de Sonido</span>
+  </p>
+</main>
+
+<script>
+const T = {
+  es: {titulo:"Expander", sub:"Hola, acabas de recibir tu Expander, actualiza tu firmware acá debajo. Si quieres usar una tarjeta SD, acá puedes prepararla y descargar algunos firmwares (software libre). De todos modos también puedes ir a las páginas de otros creadores, descargar el firmware en formato <code>.fwsc</code> y cargarlo en la SD, dentro de la carpeta <code>fw</code>.",
+    aviso:"Este navegador no permite conectar por USB. Usa Chrome, Edge u Opera en un computador (no iPhone ni iPad). La parte de la tarjeta SD sí funciona en Safari y Firefox, bajando un ZIP.",
+    h_fw:"1. Cargar el firmware del Expander", fw_txt:"Conecta el Expander al computador con un cable USB-C en el conector <b>J1</b>. Al pulsar el botón, el navegador pide elegir el puerto (aparece como «USB JTAG/serial debug unit» o «Espressif»). La página reinicia sola la placa en modo de carga, sin botones, y escribe el firmware en unos 10 segundos.",
+    manual:"Manual de uso", upd:"Actualizar", b_upd:"Conectar e instalar", b_new:"Conectar e instalar todo", upd_txt:"Reemplaza solo el programa del Expander. Se conservan los firmwares, canciones y respaldos que haya en su memoria interna.",
+    nueva:"Placa nueva o que no arranca", nueva_txt:"Escribe además el bootloader y la tabla de particiones. Úsalo con una placa en blanco o si la actualización normal no funciona. Si la placa no aparece como puerto, mantén BOOT apretado, pulsa RESET y vuelve a intentar.",
+    h_sd:"2. Preparar la tarjeta microSD", sd_dest:"Conecta la tarjeta directamente a tu computador (con un lector o adaptador), no al Expander.", sd_txt:"Formatea la tarjeta en FAT32 (con MBR), conéctala al computador y elige abajo los firmwares. La página crea la estructura de carpetas del Expander (<code>fw</code> con los archivos <code>.fwsc</code> elegidos, más <code>songs</code> y <code>dl</code> vacías). Los firmwares son software libre de sus autores; cada uno conserva su licencia (<a href=\"LICENSES.md\">LICENSES.md</a>, que también se copia a la tarjeta).",
+    todos:"Marcar todos", ninguno:"Ninguno", cargando:"Cargando lista…", escribir:"Escribir en la tarjeta…", zip:"Bajar ZIP",
+    sd_nota:"«Escribir en la tarjeta» pide elegir la carpeta raíz de la tarjeta ya montada (solo Chrome, Edge u Opera). Con el ZIP, descomprímelo y copia su contenido (<code>fw</code>, <code>songs</code>, <code>dl</code>) a la raíz de la tarjeta.",
+    pie:"Oficina de Sonido", sel:"seleccionados", nada:"Elige al menos un firmware.", escr:"Escribiendo", listo:"Listo: {n} firmwares en fw, con las carpetas songs y dl. Expulsa la tarjeta antes de sacarla.",
+    zipok:"ZIP listo ({n} archivos).", bajando:"Bajando", err:"Error", falla_lista:"No se pudo leer la lista de firmwares."},
+  en: {titulo:"Expander", sub:"Hi, you just received your Expander. Update its firmware below. If you want to use an SD card, you can prepare it here and download some firmwares (free software). You can also visit other creators' pages, download the firmware in <code>.fwsc</code> format and copy it to the SD card, inside the <code>fw</code> folder.",
+    aviso:"This browser cannot connect over USB. Use Chrome, Edge or Opera on a computer (not iPhone or iPad). The SD card part works in Safari and Firefox by downloading a ZIP.",
+    h_fw:"1. Flash the Expander firmware", fw_txt:"Connect the Expander to the computer with a USB-C cable on connector <b>J1</b>. After pressing the button the browser asks for a port (it shows as “USB JTAG/serial debug unit” or “Espressif”). The page restarts the board into download mode by itself, with no buttons, and writes the firmware in about 10 seconds.",
+    manual:"User manual", upd:"Update", b_upd:"Connect and install", b_new:"Connect and install everything", upd_txt:"Replaces only the Expander program. Firmwares, songs and backups in its internal memory are kept.",
+    nueva:"New board or one that does not boot", nueva_txt:"Also writes the bootloader and partition table. Use it on a blank board or when the normal update does not work. If the board does not show up as a port, hold BOOT, press RESET and try again.",
+    h_sd:"2. Prepare the microSD card", sd_dest:"Plug the card directly into your computer (with a reader or adapter), not into the Expander.", sd_txt:"Format the card as FAT32 (MBR), plug it into the computer and pick the firmwares below. The page creates the Expander folder structure (<code>fw</code> with the chosen <code>.fwsc</code> files, plus empty <code>songs</code> and <code>dl</code>). The firmwares are free software by their authors; each keeps its own license (<a href=\"LICENSES.md\">LICENSES.md</a>, also copied to the card).",
+    todos:"Select all", ninguno:"None", cargando:"Loading list…", escribir:"Write to card…", zip:"Download ZIP",
+    sd_nota:"“Write to card” asks you to pick the root folder of the mounted card (Chrome, Edge or Opera only). With the ZIP, unzip it and copy its contents (<code>fw</code>, <code>songs</code>, <code>dl</code>) to the root of the card.",
+    pie:"Oficina de Sonido", sel:"selected", nada:"Pick at least one firmware.", escr:"Writing", listo:"Done: {n} firmwares in the fw folder, with songs and dl. Eject the card before removing it.",
+    zipok:"ZIP ready ({n} files).", bajando:"Downloading", err:"Error", falla_lista:"Could not read the firmware list."}
+};
+let L = localStorage.getItem("lang") || "en";
+const $ = id => document.getElementById(id);
+function aplicar() {
+  document.documentElement.lang = L; $("lang").textContent = L === "es" ? "EN" : "ES";
+  document.querySelectorAll("[data-i]").forEach(e => { const t = T[L][e.dataset.i]; if (t) e.innerHTML = t; });
+  resumen();
+}
+$("lang").onclick = () => { L = L === "es" ? "en" : "es"; localStorage.setItem("lang", L); aplicar(); };
+if (!("serial" in navigator)) $("aviso").style.display = "block";
+
+let FW = [];
+const mb = b => (b/1048576).toFixed(1) + " MB";
+function resumen() {
+  const s = FW.filter((f,i) => $("c"+i)?.checked);
+  const tot = s.reduce((a,f)=>a+f.bytes,0);
+  $("total").textContent = FW.length ? `${s.length} ${T[L].sel} · ${mb(tot)}` : "";
+}
+fetch("fw/index.json").then(r => r.json()).then(d => {
+  FW = d.firmwares; $("ver").textContent = "v" + d.version;
+  $("lista").innerHTML = FW.map((f,i) => `<label class="fila"><input type="checkbox" id="c${i}" ${f.preseleccion?"checked":""}>
+    <span class="n">${f.label}<small>${[f.autor, f.licencia].filter(Boolean).join(" · ")}${f.desc? " — "+f.desc.slice(0,110):""}</small></span><span class="t">${mb(f.bytes)}</span></label>`).join("");
+  $("lista").onchange = resumen; resumen();
+}).catch(() => { $("lista").innerHTML = `<div class="fila mut">${T[L].falla_lista}</div>`; });
+$("todos").onclick = () => { FW.forEach((_,i)=>$("c"+i).checked = true); resumen(); };
+$("ninguno").onclick = () => { FW.forEach((_,i)=>$("c"+i).checked = false); resumen(); };
+
+const estado = t => $("estado").textContent = t;
+function prog(x) { $("prog").style.display = x == null ? "none" : "block"; if (x != null) $("prog").firstChild.style.width = (x*100)+"%"; }
+function elegidos() { return FW.filter((f,i) => $("c"+i).checked); }
+async function traer(f) { const r = await fetch("fw/" + f.file); if (!r.ok) throw new Error(f.file + " " + r.status); return new Uint8Array(await r.arrayBuffer()); }
+async function licencias() { try { const r = await fetch("LICENSES.md"); return r.ok ? new Uint8Array(await r.arrayBuffer()) : null; } catch { return null; } }
+
+$("escribir").onclick = async () => {
+  const sel = elegidos(); if (!sel.length) return estado(T[L].nada);
+  if (!window.showDirectoryPicker) return estado("Chrome / Edge / Opera");
+  try {
+    const raiz = await showDirectoryPicker({ mode: "readwrite", id: "expander-sd" });
+    const fw = await raiz.getDirectoryHandle("fw", { create: true });
+    for (const d of ["songs", "dl"]) await raiz.getDirectoryHandle(d, { create: true });   // base folders the Expander uses
+    let n = 0;
+    for (const f of sel) {
+      estado(`${T[L].escr} ${f.label} (${++n}/${sel.length})`); prog((n-1)/sel.length);
+      const w = await (await fw.getFileHandle(f.file, { create: true })).createWritable();
+      await w.write(await traer(f)); await w.close();
+    }
+    const lic = await licencias();
+    if (lic) { const w = await (await raiz.getFileHandle("LICENSES.md", { create: true })).createWritable(); await w.write(lic); await w.close(); }
+    prog(1); estado(T[L].listo.replace("{n}", sel.length));
+  } catch (e) { prog(); if (e.name !== "AbortError") estado(T[L].err + ": " + e.message); }
+};
+
+// ZIP sin compresión (los .fwsc ya vienen comprimidos), con CRC32
+const CRC = (() => { const t = new Uint32Array(256); for (let n=0;n<256;n++){ let c=n; for(let k=0;k<8;k++) c = c&1 ? 0xEDB88320^(c>>>1) : c>>>1; t[n]=c>>>0; } return t; })();
+const crc32 = b => { let c = ~0; for (let i=0;i<b.length;i++) c = CRC[(c^b[i])&255]^(c>>>8); return ~c>>>0; };
+function hacerZip(arch) {
+  const enc = new TextEncoder(), partes = [], central = []; let off = 0;
+  const d = new Date(), dt = ((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate(), tm = (d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1);
+  for (const a of arch) {
+    const nm = enc.encode(a.name), c = crc32(a.data), h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true); h.setUint16(4,20,true); h.setUint16(6,0x0800,true); h.setUint16(8,0,true); h.setUint16(10,tm,true); h.setUint16(12,dt,true);
+    h.setUint32(14,c,true); h.setUint32(18,a.data.length,true); h.setUint32(22,a.data.length,true); h.setUint16(26,nm.length,true);
+    partes.push(h, nm, a.data);
+    const g = new DataView(new ArrayBuffer(46));
+    g.setUint32(0,0x02014b50,true); g.setUint16(4,20,true); g.setUint16(6,20,true); g.setUint16(8,0x0800,true); g.setUint16(12,tm,true); g.setUint16(14,dt,true);
+    g.setUint32(16,c,true); g.setUint32(20,a.data.length,true); g.setUint32(24,a.data.length,true); g.setUint16(28,nm.length,true); g.setUint32(42,off,true);
+    central.push(g, nm); off += 30 + nm.length + a.data.length;
+  }
+  const csz = central.reduce((s,x)=>s+(x.byteLength??x.length),0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true); e.setUint16(8,arch.length,true); e.setUint16(10,arch.length,true); e.setUint32(12,csz,true); e.setUint32(16,off,true);
+  return new Blob([...partes, ...central, e], { type: "application/zip" });
+}
+$("zip").onclick = async () => {
+  const sel = elegidos(); if (!sel.length) return estado(T[L].nada);
+  try {
+    const arch = [{ name: "songs/", data: new Uint8Array(0) }, { name: "dl/", data: new Uint8Array(0) }]; let n = 0;
+    for (const f of sel) { estado(`${T[L].bajando} ${f.label} (${++n}/${sel.length})`); prog((n-1)/sel.length); arch.push({ name: "fw/" + f.file, data: await traer(f) }); }
+    const lic = await licencias(); if (lic) arch.push({ name: "LICENSES.md", data: lic });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(hacerZip(arch)); a.download = "expander-sd.zip"; a.click();
+    prog(1); estado(T[L].zipok.replace("{n}", arch.length));
+  } catch (e) { prog(); estado(T[L].err + ": " + e.message); }
+};
+
+// ---------- Carga por USB (esptool-js) ----------
+const ESP_VID = 0x303a, sleep = ms => new Promise(r => setTimeout(r, ms));
+const logEl = $("log"), uest = t => $("uest").textContent = t;
+const log = t => { logEl.style.display = "block"; logEl.textContent += t + "\n"; logEl.scrollTop = logEl.scrollHeight; };
+const uprog = x => { $("uprog").style.display = x == null ? "none" : "block"; if (x != null) $("uprog").firstChild.style.width = (x*100)+"%"; };
+const MSG = {
+  es: {elige:"Elige el puerto del Expander…", touch:"Reiniciando la placa en modo de carga…", conec:"Conectando", escr:"Escribiendo", ok:"Listo. La placa se reinicia sola; si la pantalla no enciende, desconecta y vuelve a conectar el USB-C.",
+       falla:"No se pudo conectar. Cierra otros programas que usen el puerto (Arduino, terminal, otra pestaña de Chrome) y desconecta y vuelve a conectar el USB-C. Si sigue igual: mantén BOOT apretado, pulsa RESET, suelta BOOT y vuelve a intentar.", sinSerial:"Este navegador no permite USB. Usa Chrome, Edge u Opera."},
+  en: {elige:"Pick the Expander port…", touch:"Restarting the board into download mode…", conec:"Connecting", escr:"Writing", ok:"Done. The board restarts by itself; if the screen stays off, unplug and replug the USB-C.",
+       falla:"Could not connect. Close other programs using the port (Arduino, terminal, other tab), then unplug and replug the USB-C. If it still fails: hold BOOT, press RESET, release BOOT and try again.", sinSerial:"This browser does not support USB. Use Chrome, Edge or Opera."}
+};
+async function tocar1200(port) {           // mismo gesto que stty 1200: el cargador se reinicia en modo de carga
+  try { await port.open({ baudRate: 1200 }); await port.setSignals({ dataTerminalReady: false, requestToSend: false }); } catch (e) { log("1200: " + e.message); }
+  try { await port.close(); } catch {}
+}
+// Tras el reinicio el puerto desaparece y reaparece: se prueba abrirlo hasta 15 s (el objeto anterior queda inválido)
+async function esperarPuerto() {
+  await sleep(1500);
+  let ultimo = "no apareció ningún puerto Espressif";
+  for (let i = 0; i < 20; i++) {
+    for (const p of (await navigator.serial.getPorts()).filter(p => p.getInfo().usbVendorId === ESP_VID)) {
+      try { await p.open({ baudRate: 115200 }); await p.close(); log("Puerto listo"); return p; }
+      catch (e) { ultimo = e.message; }
+    }
+    await sleep(750);
+  }
+  log("Último error: " + ultimo);
+  throw Object.assign(new Error(ultimo), { conexion: true });
+}
+async function instalar(clave) {
+  if (!("serial" in navigator)) return uest(MSG[L].sinSerial);
+  const botones = [$("b-upd")]; botones.forEach(b => b.disabled = true);
+  logEl.textContent = ""; uprog(0);
+  try {
+    const { ESPLoader, Transport } = await import("./esptool-js-0.7.1.bundle.js");
+    const partes = (await (await fetch("firmware/partes.json")).json())[clave];
+    const archivos = await Promise.all(partes.map(async p => ({ address: p.offset, data: new Uint8Array(await (await fetch("firmware/" + p.file)).arrayBuffer()) })));
+    uest(MSG[L].elige);
+    let port = await navigator.serial.requestPort({ filters: [{ usbVendorId: ESP_VID }] });
+    uest(MSG[L].touch); log("Reinicio a 1200 baudios");
+    await tocar1200(port);
+    port = await esperarPuerto();
+    const term = { clean() {}, writeLine: t => log(t), write: t => log(t) };
+    let loader = null, ultimo = null;
+    for (const modo of ["usb_reset", "default_reset", "no_reset"]) {
+      uest(`${MSG[L].conec} (${modo})…`); log("Modo de conexión: " + modo);
+      const transport = new Transport(port, false);
+      const l = new ESPLoader({ transport, baudrate: 460800, romBaudrate: 115200, terminal: term });
+      try { await l.main(modo); loader = l; break; }
+      catch (e) { ultimo = e; log("Falló: " + e.message); try { await transport.disconnect(); } catch {} await sleep(800); }
+    }
+    if (!loader) throw Object.assign(new Error(ultimo ? ultimo.message : "sin respuesta"), { conexion: true });
+    uest(MSG[L].escr + "…");
+    await loader.writeFlash({ fileArray: archivos, flashMode: "dio", flashFreq: "80m", flashSize: "16MB", eraseAll: false, compress: true,
+      reportProgress: (i, w, t) => { uprog((i + w / t) / archivos.length); } });
+    uprog(1); log("Reiniciando (watchdog)");
+    // Igual que esptool --after watchdog-reset: el RTS del USB nativo del S3 no reinicia el chip
+    try {
+      await loader.writeReg(0x600080B0, 0x50D83AA1);                 // RTC_CNTL_WDTWPROTECT: desbloquear
+      await loader.writeReg(0x6000809C, 2000);                       // WDTCONFIG1: plazo etapa 0
+      await loader.writeReg(0x60008098, (1 << 31) | (5 << 28) | (1 << 8) | 2);   // WDTCONFIG0: activar, reiniciar sistema
+      await loader.writeReg(0x600080B0, 0);                          // bloquear de nuevo
+    } catch (e) { log("watchdog: " + e.message); }
+    try { await loader.transport.disconnect(); } catch {}
+    uest(MSG[L].ok);
+  } catch (e) {
+    uprog(); if (e.name === "NotFoundError") uest(""); else uest(e.conexion ? MSG[L].falla : T[L].err + ": " + e.message);
+    log(String(e.stack || e));
+  } finally { botones.forEach(b => b.disabled = false); }
+}
+$("b-upd").onclick = () => instalar("update");
+aplicar();
+</script>
+</body>
+</html>
