@@ -234,15 +234,20 @@ async function instalar(clave) {
     let port = await navigator.serial.requestPort({ filters: [{ usbVendorId: ESP_VID }] });
     uest(MSG[L].touch); log("Reinicio a 1200 baudios");
     await tocar1200(port);
-    port = await esperarPuerto();
     const term = { clean() {}, writeLine: t => log(t), write: t => log(t) };
     let loader = null, ultimo = null;
-    for (const modo of ["usb_reset", "default_reset", "no_reset"]) {
-      uest(`${MSG[L].conec} (${modo})…`); log("Modo de conexión: " + modo);
-      const transport = new Transport(port, false);
-      const l = new ESPLoader({ transport, baudrate: 460800, romBaudrate: 115200, terminal: term });
-      try { await l.main(modo); loader = l; break; }
-      catch (e) { ultimo = e; log("Falló: " + e.message); try { await transport.disconnect(); } catch {} await sleep(800); }
+    // Si la placa recién entró en modo de carga, el primer intento puede fallar (pasa en varias unidades).
+    // Equivale a pulsar el botón por segunda vez: se vuelve a buscar el puerto y se repite, hasta 4 rondas.
+    for (let ronda = 1; ronda <= 4 && !loader; ronda++) {
+      if (ronda > 1) { log("Ronda " + ronda + ": reintentando con la placa ya en modo de carga"); await sleep(1500); }
+      try { port = await esperarPuerto(); } catch (e) { ultimo = e; continue; }
+      for (const modo of ["usb_reset", "default_reset", "no_reset"]) {
+        uest(`${MSG[L].conec} (${modo})…`); log("Modo de conexión: " + modo);
+        const transport = new Transport(port, false);
+        const l = new ESPLoader({ transport, baudrate: 460800, romBaudrate: 115200, terminal: term });
+        try { await l.main(modo); loader = l; break; }
+        catch (e) { ultimo = e; log("Falló: " + e.message); try { await transport.disconnect(); } catch {} await sleep(800); }
+      }
     }
     if (!loader) throw Object.assign(new Error(ultimo ? ultimo.message : "sin respuesta"), { conexion: true });
     uest(MSG[L].escr + "…");
