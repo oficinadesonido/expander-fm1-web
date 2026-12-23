@@ -93,6 +93,8 @@ The firmware that is running decides whether it accepts V15:
 - Felucca and AMB-1 accept it from any version. If another firmware rejects V15 (`check failed`), install Felucca or AMB-1 first and the official one from there.
 - SLOOP, Jiant and Skiff accept V15 if the unit came with V15 before they were installed. A unit that came with V16 rejects it.
 
+**Factory sounds.** The FM-1 keeps its factory voices in a memory area that installing a firmware does not rewrite. If another firmware wrote over that area, V15 can show preset names with strange characters or sound wrong. To put the voices back, connect the FM-1 to a computer by USB, open M-VAVE's [FM1 Workbench](https://open.m-vave.com/fm1-workbench) in Chrome or Edge, go to the device update tab, connect, open the recovery options and choose `Restore original V15`. It installs V15 and restores the 128 factory voices, replacing the four voice banks. Leave `Force flash` unchecked.
+
 V16 is not included. If the unit arrived with V16 and you want to return to it, download it from M-VAVE and put it on the SD card.
 
 ### Clock / Sync
@@ -124,7 +126,7 @@ Shows the version and build date of the loader (`Expander v1.0 …`) and how man
 
 ### Style
 
-Five display styles: Classic, Terminal, Frame, Big, Retro. Turn to preview each one live, press to save it, long press to cancel and keep the previous one.
+Four display styles: Condensed (default), Reader, Terminal, Big. Turn to preview each one live, press to save it, long press to cancel and keep the previous one.
 
 ### Test
 
